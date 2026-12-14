@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -281,38 +281,265 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
   .kpi .value { font-size: 24px; }
   .r { padding: 9px 14px; }
 }
+
+/* ===== Look wie die Website (Dez. 2026): Nacht, Glas, Goldschimmer ===== */
+:root {
+  --r: 24px; --gk: linear-gradient(135deg,#E2C47E 0%,#F7EBCB 50%,#DDBD72 100%); --gold-hell:#E7CF96;
+  --verlauf: linear-gradient(135deg,#B8913F,#F3DFA6 50%,#C49A45);
+  --glas: #FFFFFF; --rand: rgba(138,106,44,.16); --schatten: 0 22px 50px -28px rgba(80,55,15,.28); --glanz: rgba(194,157,84,.06);
+  --bg: #FBF6EC; --line: #E6DCC8; --muted: #6B6358; --gold-text: #8A6A2C; --gA:#7A5C22; --gB:#B8913F; --gC:#8A6A2C;
+}
+:root[data-theme="dark"] {
+  --bg: #191816; --surface: rgba(255,248,232,.06); --ink: #F2EEE6; --muted: rgba(242,238,230,.62); --line: rgba(255,236,190,.14);
+  --gold-text: #D9B86A; --glas: rgba(255,248,232,.06); --rand: rgba(255,236,190,.18);
+  --schatten: 0 30px 80px -30px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,245,220,.12); --glanz: rgba(255,236,190,.12);
+  --gA:#A9843E; --gB:#F3DFA6; --gC:#C29D54; color-scheme: dark;
+}
+@keyframes schimmer { 0%,100% { background-position: 0 0; } 50% { background-position: 100% 0; } }
+@keyframes glanzlauf { 0% { transform: translateX(-120%) skewX(-18deg); } 55%,100% { transform: translateX(260%) skewX(-18deg); } }
+
+body { font-weight: 300; background: var(--bg); }
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(60% 50% at 85% -5%, rgba(194,157,84,.20), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(194,157,84,.09), transparent 70%),
+    #191816 fixed;
+  background-attachment: fixed;
+}
+:root:not([data-theme="dark"]) body { background: radial-gradient(60% 45% at 90% 0%, rgba(231,207,150,.35), transparent 70%), #FBF6EC fixed; }
+
+/* Kopf wie die Website */
+header.top { border-bottom: 1px solid var(--line); padding: 18px 0; margin-bottom: 40px; }
+.logo { height: 46px; }
+.logo.logo-hell { height: 28px; width: auto; }
+@media (max-width: 600px) { .logo { height: 38px; } .logo.logo-hell { height: 22px; } }
+button { border-radius: 999px; font-weight: 500; padding: 10px 18px; transition: border-color .2s, background .2s, transform .15s; }
+button:active { transform: scale(.97); }
+:root[data-theme="dark"] button { background: var(--glas); border-color: var(--rand); color: var(--ink); }
+:root[data-theme="dark"] button:hover { border-color: rgba(243,223,166,.5); }
+button.primary, :root[data-theme="dark"] button.primary, a.termin {
+  color: #1A1409; border: 0; background: var(--verlauf); background-size: 200% 100%;
+  box-shadow: 0 14px 40px -12px rgba(217,184,106,.55); animation: schimmer 4s ease-in-out infinite;
+}
+a.termin { border-radius: 999px; padding: 15px 30px; font-weight: 600; font-size: 16px; margin: 10px 0 6px; }
+a.termin::after { content: " →"; }
+.actions .kopf-termin { display: inline-flex; align-items: center; text-decoration: none; padding: 10px 20px; font-size: 14px; margin: 0; }
+.actions .kopf-termin::after { content: ""; }
+@media (max-width: 600px) { .actions .kopf-termin { display: none; } }
+
+/* Überschrift mit Goldverlauf */
+.eyebrow, legend, .panel details summary { letter-spacing: .24em; font-weight: 500; }
+h1 { font-weight: 300; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -.02em; margin-bottom: 14px; text-wrap: balance; }
+h1 .gold { background: linear-gradient(100deg, var(--gA), var(--gB) 45%, var(--gC) 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h2 { font-weight: 300; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.015em; line-height: 1.15; }
+.panel h2 { font-size: 24px; }
+.intro { font-size: 18px; }
+section.block { border-top-color: var(--line); padding: 44px 0; }
+section.block h2::after { content: ""; display: block; width: 48px; height: 2px; background: var(--verlauf); margin-top: 14px; }
+
+/* Glas-Karten */
+.panel, .kpi:not(.accent), .r, .vgl, .leerhinweis, .faq details, .tip {
+  background: var(--glas); border: 1px solid var(--rand); box-shadow: var(--schatten); position: relative;
+}
+:root[data-theme="dark"] .panel, :root[data-theme="dark"] .kpi:not(.accent), :root[data-theme="dark"] .r, :root[data-theme="dark"] .vgl, :root[data-theme="dark"] .leerhinweis, :root[data-theme="dark"] .tip, :root[data-theme="dark"] .dock {
+  -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+}
+:root[data-theme="dark"] .tip { background: rgba(34,31,27,.92); }
+.panel::before, .kpi:not(.accent)::before, .vgl::before, .leerhinweis::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, var(--glanz), transparent 45%);
+}
+.panel > *, .vgl > *, .leerhinweis > *, .kpi > * { position: relative; }
+.panel { border-radius: var(--r); padding: 28px; }
+.kpi { border-radius: var(--r); padding: 20px 22px; }
+.r { border-radius: 16px; box-shadow: none; }
+.vgl, .leerhinweis { border-radius: var(--r); }
+.tip { border-radius: 14px; }
+.faq details { border-radius: 16px; padding: 16px 20px; margin-bottom: 10px; box-shadow: none; }
+.faq details summary { font-weight: 400; list-style: none; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq details summary::-webkit-details-marker { display: none; }
+.faq details summary::after { content: "+"; color: var(--gold-text); font-size: 22px; font-weight: 300; line-height: 1; transition: transform .25s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details[open] summary { margin-bottom: 10px; }
+.callout { border-left: 0; padding: 14px 18px 14px 22px; position: relative; background: var(--glas); border-radius: 16px; border: 1px solid var(--rand); }
+.callout::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--verlauf); }
+
+/* Eingaben */
+.field input[type="number"], .field input[type="text"], .field select, .zk-row input, .zk-row select {
+  border-radius: 14px; padding: 12px 14px; border-color: var(--rand); background: var(--bg); transition: border-color .2s, box-shadow .2s;
+}
+:root[data-theme="dark"] .field input[type="number"], :root[data-theme="dark"] .field input[type="text"], :root[data-theme="dark"] .field select, :root[data-theme="dark"] .zk-row input, :root[data-theme="dark"] .zk-row select { background: rgba(0,0,0,.22); }
+.field input:focus, .field select:focus, .zk-row input:focus, .zk-row select:focus { outline: 0; border-color: #C29D54; box-shadow: 0 0 0 3px rgba(194,157,84,.18); }
+.seg { border-radius: 999px; border-color: var(--rand); padding: 4px; gap: 4px; background: rgba(0,0,0,.04); }
+:root[data-theme="dark"] .seg { background: rgba(0,0,0,.22); }
+.seg label { border: 0; border-radius: 999px; padding: 9px 4px; transition: background .2s, color .2s; }
+.seg input:checked + label { background: var(--verlauf); background-size: 200% 100%; color: #1A1409; box-shadow: 0 8px 22px -10px rgba(217,184,106,.6); }
+.presets button { border-radius: 999px; padding: 7px 0; }
+input[type="range"] { accent-color: #C29D54; }
+.leerhinweis { margin: 8px 0 0; padding: 30px 32px; color: var(--ink); }
+.leerhinweis b { display: block; font-weight: 300; font-size: 26px; letter-spacing: -.01em; margin-bottom: 18px; }
+.leer-schritte { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.leer-schritte li { counter-increment: s; padding: 18px; border-radius: 16px; background: var(--bg); border: 1px solid var(--rand); font-size: 14px; color: var(--muted); }
+:root[data-theme="dark"] .leer-schritte li { background: rgba(0,0,0,.2); }
+.leer-schritte li::before { content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--gold-hell) var(--gk); color: #191816; font-weight: 600; margin-bottom: 10px; }
+.leerhinweis .bsp { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+@media (max-width: 600px) { .leer-schritte { grid-template-columns: 1fr; } .leerhinweis { padding: 22px; } }
+
+/* Ergebnis: große Gold-Karte mit Lichtlauf */
+.kpis { grid-template-columns: 1fr 1fr; gap: 14px; }
+.kpi.accent {
+  grid-column: 1 / -1; order: -1; background: var(--gold-hell) var(--gk); border: 0; color: #191816; padding: 30px 32px 28px;
+  border-radius: var(--r); position: relative; overflow: hidden; box-shadow: 0 30px 70px -30px rgba(194,157,84,.65);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.kpi.accent::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 35%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: glanzlauf 6s ease-in-out infinite;
+}
+.kpi.accent .label { color: #5E4A22; font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.kpi.accent .value { color: #191816; font-size: clamp(46px, 6.4vw, 72px); font-weight: 300; letter-spacing: -.02em; margin-top: 6px; }
+.kpi.accent .subline { color: #5E4A22; font-size: 14px; }
+.kpi .value { font-size: 30px; }
+@media (max-width: 600px) { .kpi { padding: 16px; } .kpi .value { font-size: 22px; } .kpi.accent { padding: 22px; } }
+@media (prefers-reduced-motion: reduce) { .kpi.accent::after, button.primary, a.termin { animation: none; } }
+
+/* Vergleich auf einen Blick */
+.vgl { display: grid; gap: 14px; margin: 6px 0 22px; padding: 24px 26px; }
+.vgl-row { display: grid; grid-template-columns: 150px 1fr 104px; gap: 14px; align-items: center; font-size: 14px; }
+.vgl-row .num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; white-space: nowrap; }
+.vgl-track { position: relative; height: 22px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 999px; overflow: visible; }
+.vgl-fill { height: 100%; border-radius: 999px; background: var(--muted); -webkit-print-color-adjust: exact; print-color-adjust: exact; transition: width .5s ease; }
+.vgl-fill.konto { background: #B9AFA0; }
+.vgl-fill.bar { background: #D3CCC0; }
+:root[data-theme="dark"] .vgl-fill.konto { background: #6E665A; }
+:root[data-theme="dark"] .vgl-fill.bar { background: #4C463E; }
+.vgl-fill.gold { background: #C29D54 var(--verlauf); background-size: 200% 100%; animation: schimmer 5s ease-in-out infinite; }
+.vgl-row.gold { font-weight: 600; }
+.vgl-row.gold .num { color: var(--gold-text); font-size: 17px; }
+.vgl-kk { position: absolute; top: -6px; bottom: -6px; width: 0; border-left: 2px dashed var(--neg); }
+.vgl-legende { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+.vgl-legende i { display: inline-block; width: 14px; height: 0; border-top: 2px dashed var(--neg); vertical-align: middle; margin-right: 6px; }
+@media (max-width: 600px) { .vgl { padding: 16px; } .vgl-row { grid-template-columns: 1fr 92px; gap: 6px 10px; } .vgl-row .vgl-track { grid-column: 1 / -1; grid-row: 2; } }
+
+/* Startzustand ohne Nullen */
+body.ist-leer .kpis, body.ist-leer .kostenhinweis, body.ist-leer .dock { display: none !important; }
+
+/* Leiste unten auf dem Handy */
+@media (max-width: 900px) {
+  .dock { background: var(--glas); border-top: 1px solid var(--rand); }
+  :root[data-theme="dark"] .dock { background: rgba(25,24,22,.82); }
+  .dock .w { font-weight: 400; }
+}
+
+@media print {
+  :root[data-theme="dark"] body, body { background: #fff !important; }
+  .panel, .kpi:not(.accent), .r, .vgl, .leerhinweis, .faq details, .callout { box-shadow: none !important; background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .panel::before, .kpi::before, .vgl::before, .leerhinweis::before, .kpi.accent::after { display: none !important; }
+  h1 .gold { color: #8A6A2C; background: none; }
+  .kpi.accent .value { font-size: 36px; } .vgl { break-inside: avoid; } body.ist-leer .leerhinweis { display: none; }
+}
+
+/* ===== Kopf mit Bild und großer Eingabekarte ===== */
+.kopfbereich { position: relative; overflow: hidden; padding-bottom: 46px; margin-bottom: 8px; }
+.kopf-bild { position: absolute; inset: 0; background: url("assets/kopf-tresor.jpg") 78% 35% / cover no-repeat; opacity: .5; }
+.kopfbereich::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, #191816 0%, rgba(25,24,22,.92) 38%, rgba(25,24,22,.55) 70%, rgba(25,24,22,.35) 100%), linear-gradient(180deg, rgba(25,24,22,.2) 0%, transparent 40%, #191816 100%); }
+:root:not([data-theme="dark"]) .kopf-bild { opacity: .22; filter: saturate(.8); }
+:root:not([data-theme="dark"]) .kopfbereich::after { background: linear-gradient(90deg, #FBF6EC 0%, rgba(251,246,236,.94) 40%, rgba(251,246,236,.6) 75%, rgba(251,246,236,.45) 100%), linear-gradient(180deg, transparent 50%, #FBF6EC 100%); }
+.kopf-innen { position: relative; z-index: 1; padding-bottom: 0; }
+.kopfbereich header.top { border-bottom-color: transparent; }
+.kopf-titel { max-width: 760px; margin: 18px 0 30px; }
+.kopf-titel h1 { font-size: clamp(38px, 5.2vw, 66px); }
+.kopf-titel .intro { font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); margin: 0; }
+
+.eingabe { background: var(--glas); border: 1px solid var(--rand); border-radius: 28px; padding: 30px 32px 22px; position: relative; box-shadow: var(--schatten); }
+:root[data-theme="dark"] .eingabe { background: rgba(30,28,25,.62); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+  box-shadow: 0 40px 100px -30px rgba(0,0,0,.8), 0 0 90px -50px rgba(217,184,106,.5), inset 0 1px 0 rgba(255,245,220,.12); }
+.eingabe::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(135deg, var(--glanz), transparent 45%); }
+.eingabe > * { position: relative; }
+.eingabe fieldset { margin: 0; }
+.haupt-felder { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 26px; align-items: start; }
+.hf-titel { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 400; color: var(--ink); margin-bottom: 12px; }
+.hf-titel span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-hell) var(--gk); color: #191816; font-size: 14px; font-weight: 600; flex: none; }
+.eingabe .field { margin-bottom: 10px; }
+.eingabe .field select, .eingabe .field input[type="number"] { font-size: 18px; padding: 14px 16px; border-radius: 16px; }
+.eingabe .field label { font-size: 13px; }
+.eingabe .seg label { padding: 13px 4px; font-size: 15px; }
+#fsEinmal + #fsSpar:not([hidden]) { margin-top: 4px; }
+.eingabe-fuss { margin: 14px 0 0; }
+.weitere { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.weitere summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 500; color: var(--gold-text); letter-spacing: 0; text-transform: none; }
+.weitere summary::-webkit-details-marker { display: none; }
+.weitere summary::before { content: "+"; font-size: 20px; font-weight: 300; line-height: 1; transition: transform .25s; }
+.weitere[open] summary::before { transform: rotate(45deg); }
+.weitere summary small { font-size: 13px; color: var(--muted); font-weight: 400; }
+.weitere-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px 28px; margin-top: 18px; }
+.weitere-raster fieldset { margin: 0; }
+.weitere-raster .presets button { white-space: nowrap; padding: 7px 2px; font-size: 12px; }
+.weitere-raster .presets { gap: 5px; }
+@media (max-width: 900px) {
+  .haupt-felder { grid-template-columns: 1fr; gap: 20px; }
+  .eingabe { padding: 22px 18px 16px; border-radius: 22px; }
+  .kopf-bild { background-position: 70% 30%; opacity: .35; }
+}
+
+/* Ergebnis jetzt in voller Breite, eine Spalte */
+.layout { display: block; }
+main#ergebnis { max-width: none; }
+body.ist-leer .kundezeile-leer { display: none; }
+@media print { .kopf-bild, .kopfbereich::after { display: none !important; } .kopfbereich { padding-bottom: 0; } main#ergebnis { max-width: none; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-
+<div class="kopfbereich">
+  <div class="kopf-bild" aria-hidden="true"></div>
+  <div class="wrap kopf-innen">
   <header class="top">
     <a href="https://fiebig-edelmetallfachberater.com" class="logo-link" aria-label="Zur Webseite von Thomas Fiebig">
       <img class="logo logo-dunkel" src="assets/logodunkel.png" alt="Thomas Fiebig · Edelmetallfachberater">
-      <img class="logo logo-hell" src="assets/logohell.png" alt="Thomas Fiebig · Edelmetallfachberater">
+      <img class="logo logo-hell" src="assets/logo-web.png" alt="Thomas Fiebig · Edelmetallfachberater">
     </a>
     <div class="actions no-print">
       <button type="button" id="themeBtn" aria-label="Hell/Dunkel umschalten">Hell / Dunkel</button>
-      <button type="button" class="primary" id="printBtn">Drucken / PDF</button>
+      <button type="button" id="printBtn">Drucken / PDF</button>
+      <a class="termin kopf-termin" href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Termin buchen</a>
     </div>
   </header>
-
-  <div class="layout">
-
-    <!-- Eingaben -->
-    <form class="panel no-print" id="form" autocomplete="off">
-      <h2>Eingaben</h2>
-      <p class="hint">Werte eintragen, das Ergebnis rechnet sofort mit.</p>
-
-      <fieldset>
-        <legend>Zeitraum</legend>
-        <div class="field">
-          <label for="startJahr">Investiert ab Jahresanfang</label>
-          <select id="startJahr"></select>
+    <div class="kopf-titel">
+      <p class="eyebrow">Goldrechner · Gold &amp; Silber · <span id="stand"></span></p>
+      <h1>Was wäre mein <span class="gold">Gold und Silber</span> heute wert?</h1>
+      <p class="intro">Rechnen Sie aus der Vergangenheit: Was wäre, wenn Sie damals gekauft hätten?</p>
+    </div>
+    <!-- Eingaben: groß im Kopf -->
+    <form class="eingabe no-print" id="form" autocomplete="off">
+      <div class="haupt-felder">
+        <div class="hf">
+          <label class="hf-titel" for="startJahr"><span>1</span>Ab welchem Jahr?</label>
+          <div class="field"><select id="startJahr"></select></div>
           <p class="hint" id="vorJahren"></p>
         </div>
-      </fieldset>
-
+        <div class="hf">
+          <span class="hf-titel"><span>2</span>Wie gekauft?</span>
+          <div class="seg" role="radiogroup" aria-label="Kaufart">
+            <input type="radio" name="modus" id="mEinmal" value="einmal" checked><label for="mEinmal">Einmalkauf</label>
+            <input type="radio" name="modus" id="mSpar" value="spar"><label for="mSpar">Sparplan</label>
+            <input type="radio" name="modus" id="mBeides" value="beides"><label for="mBeides">Beides</label>
+          </div>
+        </div>
+        <div class="hf">
+          <span class="hf-titel"><span>3</span>Welcher Betrag?</span>
+          <fieldset id="fsEinmal">
+            <div class="field"><label for="einmal">Einmal zu Beginn (€)</label>
+              <input type="number" inputmode="decimal" id="einmal" value="" placeholder="z. B. 10.000" min="0" step="1000"></div>
+          </fieldset>
+          <fieldset id="fsSpar" hidden>
+            <div class="field"><label for="rate">Jeden Monat (€)</label>
+              <input type="number" inputmode="decimal" id="rate" value="" placeholder="z. B. 200" min="0" step="25"></div>
+          </fieldset>
+        </div>
+      </div>
+      <details class="weitere" id="weitere">
+        <summary>Weitere Einstellungen <small>Gold/Silber-Anteil, Zukäufe, Konto-Vergleich, Kurse</small></summary>
+        <div class="weitere-raster">
       <fieldset>
         <legend>Gewichtung</legend>
         <div class="weight-head"><span class="g" id="wGoldTxt"></span><span class="s" id="wSilberTxt"></span></div>
@@ -326,48 +553,12 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
         </div>
         <p class="hint">Jeder Kauf wird in diesem Verhältnis auf Gold und Silber aufgeteilt (Gold / Silber in %).</p>
       </fieldset>
-
-      <fieldset>
-        <legend>Kaufart</legend>
-        <div class="seg" role="radiogroup" aria-label="Kaufart">
-          <input type="radio" name="modus" id="mEinmal" value="einmal" checked><label for="mEinmal">Einmalkauf</label>
-          <input type="radio" name="modus" id="mSpar" value="spar"><label for="mSpar">Sparplan</label>
-          <input type="radio" name="modus" id="mBeides" value="beides"><label for="mBeides">Beides</label>
-        </div>
-      </fieldset>
-
-      <fieldset id="fsEinmal">
-        <legend>Einmalkauf</legend>
-        <div class="field">
-          <label for="einmal">Betrag zu Beginn (€)</label>
-          <input type="number" inputmode="decimal" id="einmal" value="" placeholder="Betrag eingeben" min="0" step="1000">
-        </div>
-        <span class="lbl">Zukäufe (jeweils zum Jahresanfang)</span>
+      <fieldset id="fsZukauf">
+        <legend>Zukäufe</legend>
+        <span class="lbl">Weitere Einmalkäufe, jeweils zum Jahresanfang</span>
         <div id="zukaeufe"></div>
         <button type="button" class="small" id="zkAdd">+ Zukauf hinzufügen</button>
       </fieldset>
-
-      <fieldset id="fsSpar" hidden>
-        <legend>Sparplan</legend>
-        <div class="field">
-          <label for="rate">Monatsrate (€)</label>
-          <input type="number" inputmode="decimal" id="rate" value="" placeholder="Betrag eingeben" min="0" step="25">
-        </div>
-        <p class="hint">Kauf jeweils zum Monatsanfang, bis heute.</p>
-      </fieldset>
-
-      <fieldset>
-        <legend>Kurse heute (€ je Unze)</legend>
-        <div class="row2">
-          <div class="field"><span class="lbl">Gold</span><strong id="goldTxt"></strong></div>
-          <div class="field"><span class="lbl">Silber</span><strong id="silberTxt"></strong></div>
-        </div>
-        <input type="hidden" id="goldHeute" value="3709.20">
-        <input type="hidden" id="silberHeute" value="50.75">
-        <p class="hint" id="kursStand">Kursstand wird geladen …</p>
-        <p class="hint">Aktuelle Kurse: <a href="https://goldprice.dev" target="_blank" rel="noopener" style="color:inherit">goldprice.dev</a></p>
-      </fieldset>
-
       <fieldset>
         <legend>Vergleich Konto</legend>
         <div class="field">
@@ -379,13 +570,32 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
         </div>
         <p class="hint">Dasselbe Geld zu denselben Zeitpunkten aufs Konto gelegt. Sparbuch mit dem durchschnittlichen Zins laut Deutscher Bundesbank, Jahr für Jahr.</p>
       </fieldset>
+      <fieldset>
+        <legend>Kurse heute (€ je Unze)</legend>
+        <div class="row2">
+          <div class="field"><span class="lbl">Gold</span><strong id="goldTxt"></strong></div>
+          <div class="field"><span class="lbl">Silber</span><strong id="silberTxt"></strong></div>
+        </div>
+        <input type="hidden" id="goldHeute" value="3709.20">
+        <input type="hidden" id="silberHeute" value="50.75">
+        <p class="hint" id="kursStand">Kursstand wird geladen …</p>
+        <p class="hint">Aktuelle Kurse: <a href="https://goldprice.dev" target="_blank" rel="noopener" style="color:inherit">goldprice.dev</a></p>
+      </fieldset>
+        </div>
+      </details>
+      <p class="hint eingabe-fuss">Das Ergebnis rechnet sofort mit. Der Sparplan kauft jeweils zum Monatsanfang, bis heute.</p>
     </form>
+  </div>
+</div>
+
+<div class="wrap">
+
+
+  <div class="layout">
+
 
     <!-- Ergebnis -->
     <main id="ergebnis">
-      <p class="eyebrow">Goldrechner · Gold &amp; Silber · <span id="stand"></span></p>
-      <h1>Was wäre mein Gold und Silber heute wert?</h1>
-      <p class="intro">Rechnen Sie aus der Vergangenheit: Was wäre, wenn Sie damals gekauft hätten?</p>
       <p class="sub" id="kundeZeile"></p>
 
       <div class="kpis">
@@ -407,7 +617,10 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
       </div>
       <p class="hint kostenhinweis">Bewertung zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer und Lagerkosten. Die Konditionen bespreche ich mit Ihnen persönlich in der Beratung.</p>
 
-      <p class="leerhinweis" id="leerHinweis" hidden>Wählen Sie das Jahr, ab dem Sie investiert hätten, und geben Sie einen Betrag ein. Dann sehen Sie hier, was daraus geworden wäre.</p>
+      <div class="leerhinweis" id="leerHinweis" hidden>
+        <b>Hier erscheint Ihr Ergebnis.</b>
+        <p class="bsp">Oben Jahr, Kaufart und Betrag eintragen. Zum Beispiel: ab 2006 jeden Monat 200&nbsp;€.</p>
+      </div>
 
       <section data-detail class="block">
         <p class="eyebrow">01</p>
@@ -420,6 +633,7 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
         <p class="eyebrow">02</p>
         <h2>Und auf dem Konto?</h2>
         <p class="lead" id="kontoLead"></p>
+        <div class="vgl" id="vergleich" aria-label="Vergleich: Bargeld, Konto und Gold und Silber heute"></div>
         <div class="rows" id="konto"></div>
         <p class="callout" id="kontoFazit"></p>
       </section>
@@ -784,12 +998,14 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     $('waLink').href = 'https://wa.me/4916096432246?text=' + encodeURIComponent(nachricht);
     document.querySelectorAll('[data-detail]').forEach(function (el) { el.hidden = true; });
     $('leerHinweis').hidden = false;
+    document.body.classList.add('ist-leer');
   }
 
   function render() {
     var e = eingaben();
     $('fsEinmal').hidden = e.modus === 'spar';
     $('fsSpar').hidden = e.modus === 'einmal';
+    $('fsZukauf').hidden = e.modus === 'spar';
     var wg = Math.round(e.w * 100);
     $('wGoldTxt').textContent = 'Gold ' + wg + ' %';
     $('wSilberTxt').textContent = 'Silber ' + (100 - wg) + ' %';
@@ -799,6 +1015,7 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     if (ohneJahr || summe <= 0) { leer(); return; }
     document.querySelectorAll('[data-detail]').forEach(function (el) { el.hidden = false; });
     $('leerHinweis').hidden = true;
+    document.body.classList.remove('ist-leer');
     var vor = HEUTE_JAHR - e.start;
     $('vorJahren').textContent = vor > 0 ? 'Das ist vor ' + vor + (vor === 1 ? ' Jahr' : ' Jahren') + '.' : 'Seit Anfang dieses Jahres.';
     syncZkJahre(e.start);
@@ -823,7 +1040,7 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     $('kpiEin').textContent = eur0.format(r.ein);
     $('kpiEinSub').textContent = 'seit Anfang ' + e.start;
     $('kpiWert').textContent = eur0.format(r.wert);
-    $('kpiWertSub').textContent = 'zum Kurs von heute';
+    $('kpiWertSub').textContent = 'zum Kurs von heute · eingezahlt ' + eur0.format(r.ein);
     $('dockWert').textContent = eur0.format(r.wert);
     $('dockEin').textContent = 'eingezahlt ' + eur0.format(r.ein);
     $('dockPlus').textContent = vz(plus) + (r.pa != null ? ' · ' + pct1(r.pa) + ' p. a.' : '');
@@ -854,6 +1071,14 @@ a.termin:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
       zeile(verlust > 0 ? 'Kaufkraftverlust durch Inflation' : 'Kaufkraft erhalten', '<span class="' + (verlust > 0 ? 'neg' : 'pos') + '">' + vz(-verlust) + '</span>',
         { note: verlust > 0 ? 'so viel ist das Geld auf dem Konto heute weniger wert' : 'die Zinsen haben die Inflation ausgeglichen' }) +
       zeile('Gold &amp; Silber heute', '<span class="' + (r.wert >= r.kk ? 'pos' : 'neg') + '">' + eur0.format(r.wert) + '</span>', { sum: true, note: (r.wert >= r.kk ? 'über' : 'unter') + ' der Summe für gleiche Kaufkraft: ' + vz(r.wert - r.kk) });
+    var kontoName = e.kontoArt === 'spar' ? 'Sparbuch' : 'Girokonto';
+    var vglZeilen = [['Bargeld', r.ein, 'bar'], [kontoName, r.konto, 'konto'], ['Gold &amp; Silber', r.wert, 'gold']];
+    if (e.kontoArt !== 'spar') vglZeilen.shift();
+    var vmax = Math.max(r.wert, r.konto, r.ein, r.kk) * 1.04;
+    var kkPos = (r.kk / vmax * 100).toFixed(2);
+    $('vergleich').innerHTML = vglZeilen.map(function (z) {
+      return '<div class="vgl-row ' + z[2] + '"><span>' + z[0] + '</span><div class="vgl-track"><div class="vgl-fill ' + z[2] + '" style="width:' + (Math.max(0, z[1]) / vmax * 100).toFixed(2) + '%"></div><span class="vgl-kk" style="left:' + kkPos + '%"></span></div><span class="num">' + eur0.format(z[1]) + '</span></div>';
+    }).join('') + '<p class="vgl-legende"><i></i>Nötig für gleiche Kaufkraft wie damals: ' + eur0.format(r.kk) + '</p>';
     $('kontoFazit').textContent = r.ein > 0
       ? (verlust > 0
         ? 'Auf dem Konto hätten die ' + eur0.format(r.ein) + ' real rund ' + eur0.format(verlust) + ' an Kaufkraft verloren. '
