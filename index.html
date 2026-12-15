@@ -487,6 +487,15 @@ body.ist-leer .kpis, body.ist-leer .kostenhinweis, body.ist-leer .dock { display
 main#ergebnis { max-width: none; }
 body.ist-leer .kundezeile-leer { display: none; }
 @media print { .kopf-bild, .kopfbereich::after { display: none !important; } .kopfbereich { padding-bottom: 0; } main#ergebnis { max-width: none; } }
+
+/* ===== Eingebettet in die Beratungs-App ===== */
+html.eingebettet header.top .actions { display: none; }
+html.eingebettet .dock { display: none !important; }
+html.eingebettet .kopf-titel { margin: 6px 0 20px; }
+html.eingebettet .kopf-titel h1 { font-size: clamp(30px, 4.2vw, 52px); }
+html.nur-lesen #form { pointer-events: none; }
+html.nur-lesen #form .field select, html.nur-lesen #form .field input { opacity: 1; }
+html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; position: absolute; top: -13px; right: 24px; z-index: 2; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--gold-hell, #E9CF8A); color: #191816; }
 </style>
 </head>
 <body>
@@ -1194,6 +1203,65 @@ body.ist-leer .kundezeile-leer { display: none; }
       : window.matchMedia('(prefers-color-scheme: dark)').matches;
     root.setAttribute('data-theme', dunkel ? 'light' : 'dark');
   });
+
+
+  // ---- Eingebettet in die Beratungs-App: Thomas trägt ein, der Kunde sieht live mit ----
+  var EINGEBETTET = window.parent !== window && /[?&]eingebettet=1/.test(location.search);
+  var ELTERN = ['https://beratung.fiebig-edelmetallfachberater.com', 'https://fiebig-praesentation.vercel.app',
+    'http://127.0.0.1:8771', 'http://localhost:8771'];
+  var nurLesen = false, meldeT = null, scrollT = null;
+  function scrollAnteil() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    return h > 0 ? Math.round(window.scrollY / h * 1000) / 1000 : 0;
+  }
+  function rrStand() {
+    return {
+      startJahr: $('startJahr').value, modus: modus(), einmal: $('einmal').value, rate: $('rate').value,
+      wGold: $('wGold').value, kontoArt: $('kontoArt').value, weitere: $('weitere').open,
+      zk: [].map.call(document.querySelectorAll('.zk-row'), function (r) { return [r.querySelector('select').value, r.querySelector('input').value]; }),
+      y: scrollAnteil()
+    };
+  }
+  function melde() {
+    if (!EINGEBETTET || nurLesen) return;
+    clearTimeout(meldeT);
+    meldeT = setTimeout(function () { window.parent.postMessage({ quelle: 'goldrechner', typ: 'stand', stand: rrStand() }, '*'); }, 120);
+  }
+  function setzeStand(st) {
+    st = st || { startJahr: '', modus: 'einmal', einmal: '', rate: '', zk: [], weitere: false, y: 0 };   // leer = neuer Kunde
+    $('startJahr').value = st.startJahr || '';
+    var r = document.querySelector('input[name="modus"][value="' + st.modus + '"]'); if (r) r.checked = true;
+    $('einmal').value = st.einmal || ''; $('rate').value = st.rate || '';
+    if (st.wGold != null) $('wGold').value = st.wGold;
+    if (st.kontoArt) $('kontoArt').value = st.kontoArt;
+    $('weitere').open = !!st.weitere;
+    $('zukaeufe').innerHTML = '';
+    (st.zk || []).forEach(function (z) { zkZeile(parseInt(z[0], 10), z[1]); });
+    render();
+    if (typeof st.y === 'number') {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      if (Math.abs(scrollAnteil() - st.y) > 0.005) window.scrollTo({ top: st.y * h, behavior: 'smooth' });
+    }
+  }
+  if (EINGEBETTET) {
+    document.documentElement.classList.add('eingebettet');
+    ['input', 'change', 'click'].forEach(function (t) { $('form').addEventListener(t, melde); });
+    $('weitere').addEventListener('toggle', melde);
+    window.addEventListener('scroll', function () { clearTimeout(scrollT); scrollT = setTimeout(melde, 150); }, { passive: true });
+    window.addEventListener('message', function (ev) {
+      if (ELTERN.indexOf(ev.origin) < 0 || ev.source !== window.parent) return;
+      var d = ev.data || {};
+      if (d.quelle !== 'fiebig-beratung') return;
+      if (typeof d.nurLesen === 'boolean') {
+        nurLesen = d.nurLesen;
+        document.documentElement.classList.toggle('nur-lesen', nurLesen);
+        $('form').querySelectorAll('input,select,button').forEach(function (el) { el.tabIndex = nurLesen ? -1 : 0; });
+      }
+      if (d.typ === 'setze') setzeStand(d.stand);
+      if (d.typ === 'frage') melde();
+    });
+    window.parent.postMessage({ quelle: 'goldrechner', typ: 'bereit' }, '*');
+  }
 
   function zeigeKurse(stand) {
     $('goldTxt').textContent = eur2.format(val('goldHeute'));
