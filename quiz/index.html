@@ -309,9 +309,11 @@ function kaufkraftKarte(r){
   var wie=r.art==='einmal'?'Du legst '+r.start+' '+e+' zur Seite.'
          :r.art==='monat'?'Du legst ab '+r.start+' jeden Monat '+m+' zur Seite, zusammen '+sum+'.'
          :'Du legst '+r.start+' '+e+' und dann jeden Monat '+m+' zur Seite, zusammen '+sum+'.';
+  // Maßstabsgetreu: der größte Wert (meist Gold) füllt den Balken, alles andere im echten Verhältnis dazu.
+  var MAX=Math.max(k.bar,k.spar,k.gold,ref);
   function zeile(name,wert,art){
     var diff=Math.round((wert/ref-1)*100),plus=diff>=0;
-    var GRENZE=70,breite=Math.min(100,wert/ref*GRENZE),voll=wert>=ref;
+    var GRENZE=ref/MAX*100,breite=Math.max(2,wert/MAX*100),voll=wert>=ref;
     return '<div class="kk-zeile '+art+'"><div class="kk-kopf"><span class="kk-name">'+name+'</span>'+
       '<span class="kk-chip '+(plus?'plus':'minus')+'">'+(plus?'+':'−')+Math.abs(diff).toLocaleString('de-DE')+' % Kaufkraft</span></div>'+
       '<div class="kk-wert">'+eur.format(rund(wert,'einmal'))+'</div>'+
