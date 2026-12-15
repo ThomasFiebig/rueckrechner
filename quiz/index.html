@@ -141,6 +141,18 @@ h2{font-size:clamp(26px,7.2vw,32px)}
 .person span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 .ratgeber{text-align:center;font-size:14px;color:var(--fg2);margin:0}
 .ratgeber a{color:var(--gold2)}
+.meld{display:flex;flex-direction:column;gap:12px}
+.meld[hidden],.cta[hidden],.ratgeber[hidden]{display:none}
+.meld label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--fg2)}
+.meld input:not([type=checkbox]){font:400 16px var(--sans);color:var(--fg);background:var(--glas);border:1px solid var(--rand);border-radius:14px;padding:13px 14px;outline:0}
+.meld input:not([type=checkbox]):focus{border-color:var(--gold);background:var(--glas2)}
+.meld .haken{flex-direction:row;align-items:flex-start;gap:10px;font-size:12.5px;line-height:1.45}
+.meld .haken input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:var(--gold)}
+.meld .haken a{color:var(--gold2)}
+.meld .falle{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.meld-info{margin:0;font-size:13px;color:var(--gold2);min-height:1px}
+.meld-danke{margin:0;color:var(--fg);font-size:16px;line-height:1.5;text-align:center;padding:6px 0}
+.meld-danke b{color:var(--gold2)}
 .nochmal{appearance:none;background:none;border:0;color:var(--fg3);font:500 13px var(--sans);text-decoration:underline;cursor:pointer;align-self:center;padding:6px}
 .recht{font-size:11px;line-height:1.5;color:var(--fg3);margin:0}
 .entwurf a{color:inherit}
@@ -330,7 +342,10 @@ function ergebnis(){
   var hauptwert=a==='monat'?rund(r.gold.m,'monat'):rund(r.gold.e,'einmal');
   var nach=a==='einmal'?'anlegen müssen':a==='monat'?'im Monat sparen müssen':'zum Start und <b>'+geld(r.gold.m,'monat').replace(' / Monat','')+' im Monat</b> sparen müssen';
   var reakt={gold:'Treffer! Die meisten schätzen viel höher.',mitte:'Knapp daneben. Es war noch weniger.',spar:'So viel hätte das Sparbuch gebraucht.'}[stand.tipp];
-  var text='Hallo Thomas, ich habe das Gold-Quiz gemacht: Für '+eur.format(r.ziel)+' heute hätte ich ab '+r.start+' nur '+betrag(r.gold)+' in Gold gebraucht. Wie fange ich heute sinnvoll an?';
+  // Quiz-Code: verbindet eine WhatsApp-Nachricht mit den (anonymen) Quiz-Antworten in Thomas' Kontaktliste
+  var code=String(100000+(crypto.getRandomValues(new Uint32Array(1))[0]%900000));
+  var antworten={q_ziel:eur.format(r.ziel),q_start:String(r.start),q_art:a==='einmal'?'Einmalkauf':a==='monat'?'Sparplan':'Einmalkauf + Sparplan',q_gold:betrag(r.gold),q_spar:betrag(r.spar)};
+  var text='Hallo Thomas, ich habe das Gold-Quiz gemacht: Für '+eur.format(r.ziel)+' heute hätte ich ab '+r.start+' nur '+betrag(r.gold)+' in Gold gebraucht. Wie fange ich heute sinnvoll an? (Mein Quiz-Code: '+code+')';
   var el=zeige('ergebnis',5,
     '<div class="glaskarte"><p class="eyebrow">'+reakt+'</p>'+
     '<p class="vorzahl">Mit Gold hättest du '+(a==='einmal'?r.start+' nur':'ab '+r.start+' nur')+'</p>'+
@@ -344,7 +359,18 @@ function ergebnis(){
     '<div class="glaskarte" style="animation-delay:.5s"><h2>Und ab <em>heute</em>?</h2>'+
     '<p class="text">Die Vergangenheit holt niemand nach. In einem kurzen Gespräch zeige ich dir, wie du heute mit Gold und Silber eine Reserve aufbaust, auch mit kleinen Monatsbeträgen.</p>'+
     '<div class="person"><img alt="Thomas Fiebig" src="'+src('portrait')+'"><div><b>Thomas Fiebig</b><span>Edelmetallfachberater</span></div></div>'+
-    '<a class="cta" href="https://wa.me/4916096432246?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Schick mir dein Ergebnis</a>'+
+    '<button class="cta" type="button" id="meldAuf">Thomas meldet sich bei mir</button>'+
+    '<form class="meld" id="meld" hidden novalidate>'+
+      '<p class="text">Trag kurz ein, wie Thomas dich erreicht. Er meldet sich persönlich bei dir, meist am nächsten Werktag.</p>'+
+      '<label>Vorname<input name="vorname" autocomplete="given-name" maxlength="60"></label>'+
+      '<label>Handynummer<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>'+
+      '<label>oder E-Mail<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>'+
+      '<input name="website" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+      '<label class="haken"><input type="checkbox" name="ok"><span>Ich bin einverstanden, dass Thomas Fiebig mich zu meinem Quiz-Ergebnis kontaktiert. Das kann ich jederzeit mit einer kurzen Nachricht widerrufen. Mehr dazu im <a href="../datenschutz.html#quiz" target="_blank" rel="noopener">Datenschutz</a>.</span></label>'+
+      '<button class="cta" type="submit">Absenden</button>'+
+      '<p class="meld-info" id="meldInfo" role="status"></p>'+
+    '</form>'+
+    '<p class="ratgeber" id="waZeile">Lieber selbst schreiben? <a id="waLink" href="https://wa.me/4916096432246?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Per WhatsApp</a></p>'+
     '<a class="leise" href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Direkt Termin buchen</a>'+
     '<p class="ratgeber">Erst in Ruhe lesen? <a href="https://broschuere.fiebig-edelmetallfachberater.com" target="_blank" rel="noopener">Gratis-Ratgeber</a></p>'+
     '<hr class="trenn"><button class="nochmal" type="button" id="nochmal">Mit anderem Jahr nochmal spielen</button>'+
@@ -352,6 +378,32 @@ function ergebnis(){
   zaehlen(el.querySelector('#zahl'),hauptwert);
   setTimeout(function(){[].forEach.call(el.querySelectorAll('.b,.kk-b'),function(b){b.style.width=b.getAttribute('data-b');});},500);
   el.querySelector('#nochmal').addEventListener('click',function(){stand={ziel:stand.ziel};fJahr();});
+  kontaktWege(el,code,antworten);
+}
+var VERA='https://zxeywxprpjlsfthdkcso.supabase.co/rest/v1/rpc/',VERA_KEY='sb_publishable_P_XU-N8fmZK4AXYxqOYUvw_6zn-NMQI';
+function vera(fn,daten,bleiben){
+  return fetch(VERA+fn,{method:'POST',keepalive:!!bleiben,headers:{apikey:VERA_KEY,'Content-Type':'application/json'},body:JSON.stringify(daten)})
+    .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j&&j.message||'Fehler');return j;});});
+}
+function kontaktWege(el,code,antworten){
+  var f=el.querySelector('#meld'),auf=el.querySelector('#meldAuf'),info=el.querySelector('#meldInfo');
+  auf.addEventListener('click',function(){auf.hidden=true;f.hidden=false;f.vorname.focus();});
+  // WhatsApp-Weg: nur die Antworten unter dem Code merken, ohne Namen oder Nummer
+  el.querySelector('#waLink').addEventListener('click',function(){vera('quiz_code_merken',{p_code:code,p_antworten:antworten},true).catch(function(){});});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=f.vorname.value.trim(),t=f.telefon.value.trim(),m=f.email.value.trim();
+    if(!v){info.textContent='Bitte deinen Vornamen eintragen.';return;}
+    if(!t&&!m){info.textContent='Bitte eine Handynummer oder E-Mail eintragen, damit Thomas dich erreicht.';return;}
+    if(t&&!/^[0-9 +()\/.-]{6,30}$/.test(t)){info.textContent='Die Handynummer sieht nicht richtig aus.';return;}
+    if(m&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){info.textContent='Die E-Mail-Adresse sieht nicht richtig aus.';return;}
+    if(!f.ok.checked){info.textContent='Bitte das Häkchen setzen, damit Thomas sich melden darf.';return;}
+    var knopf=f.querySelector('button[type=submit]');knopf.disabled=true;info.textContent='Wird gesendet …';
+    vera('quiz_anfrage',{p_vorname:v,p_telefon:t,p_email:m,p_einwilligung:true,p_antworten:antworten,p_feld:f.website.value}).then(function(){
+      f.innerHTML='<p class="meld-danke"><b>Danke, '+v.replace(/[<>&"]/g,'')+'!</b> Thomas meldet sich persönlich bei dir, meist am nächsten Werktag.</p>';
+      el.querySelector('#waZeile').hidden=true;
+    }).catch(function(err){knopf.disabled=false;info.textContent='Das hat nicht geklappt ('+err.message+'). Bitte nochmal versuchen oder per WhatsApp schreiben.';});
+  });
 }
 start();
 })();
