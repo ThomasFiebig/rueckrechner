@@ -1,9 +1,9 @@
 {
  "gold": {
-  "2026": 3436.46
+  "2026": 3423.47
  },
  "hinweis": "Automatisch von kurse_holen.py gepflegt. gold/silber = Euro je Unze, letzter Stand des Jahres; inflation = HVPI Deutschland in %.",
  "silber": {
-  "2026": 39.51
+  "2026": 39.48
  }
 }
