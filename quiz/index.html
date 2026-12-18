@@ -377,7 +377,9 @@ function ergebnis(){
   setTimeout(function(){[].forEach.call(el.querySelectorAll('.b,.kk-b'),function(b){b.style.width=b.getAttribute('data-b');});},500);
   el.querySelector('#nochmal').addEventListener('click',function(){stand={ziel:stand.ziel};fJahr();});
   kontaktWege(el,code,antworten);
+  if(!gezaehlt){gezaehlt=true;vera('nutzung_zaehlen',{p_art:'quiz'},true).catch(function(){});}  // nur Anzahl, anonym
 }
+var gezaehlt=false;
 var VERA='https://zxeywxprpjlsfthdkcso.supabase.co/rest/v1/rpc/',VERA_KEY='sb_publishable_P_XU-N8fmZK4AXYxqOYUvw_6zn-NMQI';
 function vera(fn,daten,bleiben){
   return fetch(VERA+fn,{method:'POST',keepalive:!!bleiben,headers:{apikey:VERA_KEY,'Content-Type':'application/json'},body:JSON.stringify(daten)})

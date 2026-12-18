@@ -1180,10 +1180,23 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
   }
 
   document.querySelectorAll('[data-w]').forEach(function (b) {
-    b.addEventListener('click', function () { $('wGold').value = b.getAttribute('data-w'); render(); });
+    b.addEventListener('click', function () { $('wGold').value = b.getAttribute('data-w'); zaehleEinmal(); render(); });
   });
+  // Anonym zählen, wie oft der Rechner benutzt wird: einmal pro Seitenaufruf, sobald jemand etwas eingibt.
+  // Es wird nur „goldrechner +1“ gesendet, keine Eingaben, keine Beträge.
+  var gezaehlt = false;
+  function zaehleEinmal() {
+    if (gezaehlt) return;
+    gezaehlt = true;
+    fetch('https://zxeywxprpjlsfthdkcso.supabase.co/rest/v1/rpc/nutzung_zaehlen', {
+      method: 'POST', keepalive: true,
+      headers: { apikey: 'sb_publishable_P_XU-N8fmZK4AXYxqOYUvw_6zn-NMQI', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_art: 'goldrechner' })
+    }).catch(function () {});
+  }
   $('form').addEventListener('input', function (ev) {
     if (ev.target.hasAttribute('data-save')) speichern();
+    zaehleEinmal();
     render();
   });
   $('form').addEventListener('change', render);
