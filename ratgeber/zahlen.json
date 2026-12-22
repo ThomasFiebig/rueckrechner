@@ -1,32 +1,32 @@
 {
  "hinweis": "Automatisch von ratgeber_zahlen.py. Nicht von Hand ändern.",
- "stand": "2026-12-22T12:40:00.654497+00:00",
+ "stand": "2026-12-22T22:00:00.641988+00:00",
  "stand_text": "22. Dezember 2026",
  "start_jahr": 2006,
  "heute_jahr": 2026,
  "kurs": {
   "gold_anfang": 433.53,
-  "gold_heute": 3349.89,
+  "gold_heute": 3364.48,
   "silber_anfang": 7.46,
-  "silber_heute": 38.32
+  "silber_heute": 38.86
  },
  "einmal": {
-  "gold": 77000,
-  "silber": 51000,
-  "gold_prozent": 670,
-  "silber_prozent": 410,
-  "gold_text": "77.000 €",
-  "silber_text": "51.000 €"
+  "gold": 78000,
+  "silber": 52000,
+  "gold_prozent": 680,
+  "silber_prozent": 420,
+  "gold_text": "78.000 €",
+  "silber_text": "52.000 €"
  },
  "sparplan": {
   "eingezahlt": 12000,
   "eingezahlt_text": "12.000 €",
-  "gold": 42400,
-  "silber": 32300,
+  "gold": 42600,
+  "silber": 32700,
   "sparbuch": 12819,
   "sparbuch_real": 8573,
-  "gold_text": "42.400 €",
-  "silber_text": "32.300 €",
+  "gold_text": "42.600 €",
+  "silber_text": "32.700 €",
   "sparbuch_text": "12.819 €",
   "sparbuch_real_text": "8.573 €",
   "teuerung_prozent": 49.5
@@ -78,7 +78,7 @@
    43108.897,
    57764.169,
    85197.103,
-   77270.085
+   77606.625
   ],
   "silber": [
    10000.0,
@@ -102,7 +102,7 @@
    28889.838,
    37223.996,
    86985.668,
-   51352.667
+   52076.322
   ]
  }
 }
