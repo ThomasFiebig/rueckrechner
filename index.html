@@ -496,6 +496,27 @@ html.eingebettet .kopf-titel h1 { font-size: clamp(30px, 4.2vw, 52px); }
 html.nur-lesen #form { pointer-events: none; }
 html.nur-lesen #form .field select, html.nur-lesen #form .field input { opacity: 1; }
 html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; position: absolute; top: -13px; right: 24px; z-index: 2; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; background: var(--gold-hell, #E9CF8A); color: #191816; }
+
+/* ===== Ergebnis an Thomas senden ===== */
+.zum-senden { margin: 18px 0 26px; }
+body.ist-leer .zum-senden { display: none; }
+.zum-senden button { border-color: var(--gold); color: var(--gold-text); background: transparent; }
+.senden { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 44px; background: var(--glas); border: 1px solid var(--rand); border-radius: 28px; padding: 32px; box-shadow: var(--schatten); }
+.senden-text h2 { margin-bottom: 12px; }
+.senden-text p { margin: 0 0 14px; }
+.senden-text .senden-werte { color: var(--gold-text); font-weight: 500; }
+.senden-form { display: flex; flex-direction: column; gap: 12px; }
+.senden-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+.senden-form input:not([type=checkbox]) { width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 13px 14px; }
+.senden-form .haken { flex-direction: row; align-items: flex-start; gap: 10px; font-size: 12.5px; line-height: 1.45; }
+.senden-form .haken input { width: 20px; height: 20px; flex: none; margin: 1px 0 0; accent-color: var(--gold); }
+.senden-form .haken a { color: var(--gold-text); }
+.senden-form button { padding: 15px 22px; font-size: 16px; }
+.senden-form .falle { position: absolute; left: -9999px; width: 1px !important; height: 1px; opacity: 0; }
+.senden-info { margin: 0; font-size: 14px; color: var(--gold-text); }
+.senden-danke { margin: 0; font-size: 18px; align-self: center; }
+html.eingebettet .nur-offen { display: none !important; }
+@media (max-width: 760px) { .senden { grid-template-columns: 1fr; padding: 24px 18px; } .zum-senden button { width: 100%; } }
 </style>
 </head>
 <body>
@@ -516,7 +537,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
     <div class="kopf-titel">
       <p class="eyebrow">Goldrechner · Gold &amp; Silber · <span id="stand"></span></p>
       <h1>Was wäre mein <span class="gold">Gold und Silber</span> heute wert?</h1>
-      <p class="intro">Rechnen Sie aus der Vergangenheit: Was wäre, wenn Sie damals gekauft hätten?</p>
+      <p class="intro" data-sie="Rechnen Sie aus der Vergangenheit: Was wäre, wenn Sie damals gekauft hätten?">Rechne aus der Vergangenheit: Was wäre, wenn du damals gekauft hättest?</p>
     </div>
     <!-- Eingaben: groß im Kopf -->
     <form class="eingabe no-print" id="form" autocomplete="off">
@@ -624,16 +645,17 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
           <div class="subline" id="kpiPlusSub"></div>
         </div>
       </div>
-      <p class="hint kostenhinweis">Bewertung zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer und Lagerkosten. Die Konditionen bespreche ich mit Ihnen persönlich in der Beratung.</p>
+      <p class="hint kostenhinweis" data-sie="Bewertung zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer und Lagerkosten. Die Konditionen bespreche ich mit Ihnen persönlich in der Beratung.">Bewertung zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer und Lagerkosten. Die Konditionen bespreche ich mit dir persönlich in der Beratung.</p>
+      <p class="zum-senden no-print nur-offen" id="zumSenden"><button type="button" id="zumSendenBtn">Ergebnis an Thomas senden</button></p>
 
       <div class="leerhinweis" id="leerHinweis" hidden>
-        <b>Hier erscheint Ihr Ergebnis.</b>
+        <b data-sie="Hier erscheint Ihr Ergebnis.">Hier erscheint dein Ergebnis.</b>
         <p class="bsp">Oben Jahr, Kaufart und Betrag eintragen. Zum Beispiel: ab 2006 jeden Monat 200&nbsp;€.</p>
       </div>
 
       <section data-detail class="block">
         <p class="eyebrow">01</p>
-        <h2>Ihr Bestand heute</h2>
+        <h2 data-sie="Ihr Bestand heute">Dein Bestand heute</h2>
         <p class="lead" id="bestandLead"></p>
         <div class="rows" id="bestand"></div>
       </section>
@@ -649,8 +671,8 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
 
       <section data-detail class="block">
         <p class="eyebrow">03</p>
-        <h2>Was Ihr Geld heute noch kauft</h2>
-        <p class="lead">Wie viel Kaufkraft Sie im Vergleich zu Ihren Einzahlungen hätten, nach Inflation. Die gestrichelte Linie heißt: gleich viel wie eingezahlt. Darunter hat das Geld an Kaufkraft verloren. Jede Stufe der Skala ist eine Verdopplung, damit auch frühere Jahre gut sichtbar sind.</p>
+        <h2 data-sie="Was Ihr Geld heute noch kauft">Was dein Geld heute noch kauft</h2>
+        <p class="lead" data-sie="Wie viel Kaufkraft Sie im Vergleich zu Ihren Einzahlungen hätten, nach Inflation. Die gestrichelte Linie heißt: gleich viel wie eingezahlt. Darunter hat das Geld an Kaufkraft verloren. Jede Stufe der Skala ist eine Verdopplung, damit auch frühere Jahre gut sichtbar sind.">Wie viel Kaufkraft du im Vergleich zu deinen Einzahlungen hättest, nach Inflation. Die gestrichelte Linie heißt: gleich viel wie eingezahlt. Darunter hat das Geld an Kaufkraft verloren. Jede Stufe der Skala ist eine Verdopplung, damit auch frühere Jahre gut sichtbar sind.</p>
         <div class="legend">
           <span><i class="em"></i>Gold &amp; Silber</span>
           <span><i class="e"></i>Gleich viel wie eingezahlt</span>
@@ -689,24 +711,44 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
         </details>
       </section>
 
-      <section class="block faq no-print">
+      <section data-detail class="block senden-block no-print nur-offen" id="senden">
+        <div class="senden">
+          <div class="senden-text">
+            <p class="eyebrow">Und ab heute?</p>
+            <h2>Schick Thomas dein Ergebnis</h2>
+            <p>Er schaut sich deine Rechnung an und meldet sich persönlich bei dir, meist am nächsten Werktag.</p>
+            <p class="senden-werte" id="sendenWerte"></p>
+          </div>
+          <form class="senden-form" id="sendenForm" novalidate>
+            <label>Vorname<input name="vorname" autocomplete="given-name" maxlength="60"></label>
+            <label>Handynummer<input name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="30"></label>
+            <label>oder E-Mail<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="120"></label>
+            <input name="website" class="falle" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="haken"><input type="checkbox" name="ok"><span>Ich bin einverstanden, dass Thomas Fiebig mich zu meinem Rechner-Ergebnis kontaktiert. Das kann ich jederzeit mit einer kurzen Nachricht widerrufen. Mehr dazu im <a href="datenschutz.html#quiz" target="_blank" rel="noopener">Datenschutz</a>.</span></label>
+            <button type="submit" class="primary">Ergebnis an Thomas senden</button>
+            <p class="senden-info" id="sendenInfo" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="block faq no-print nur-offen">
         <p class="eyebrow">05</p>
         <h2>Häufige Fragen zum Goldrechner</h2>
         <details>
           <summary>Wie funktioniert der Goldrechner?</summary>
-          <p>Sie wählen ein Startjahr ab 1979, einen Betrag als Einmalkauf, als monatlichen Sparplan oder beides, und die Aufteilung zwischen Gold und Silber. Der Rechner kauft rückwirkend zu den historischen Kursen in Euro und bewertet den Bestand mit den heutigen Kursen. Die heutigen Kurse werden zweimal täglich aktualisiert.</p>
+          <p>Du wählst ein Startjahr ab 1979, einen Betrag als Einmalkauf, als monatlichen Sparplan oder beides, und die Aufteilung zwischen Gold und Silber. Der Rechner kauft rückwirkend zu den historischen Kursen in Euro und bewertet den Bestand mit den heutigen Kursen. Die heutigen Kurse werden zweimal täglich aktualisiert.</p>
         </details>
         <details>
           <summary>Was wäre mein Gold heute wert, wenn ich damals gekauft hätte?</summary>
-          <p>Das zeigt der Rechner oben: wie viel Sie eingezahlt hätten, was Gold und Silber heute wert wären, den Wertzuwachs in Euro und die Rendite pro Jahr. Dazu sehen Sie Ihren Bestand in Gramm, Kilogramm und Unzen und den Verlauf Jahr für Jahr.</p>
+          <p>Das zeigt der Rechner oben: wie viel du eingezahlt hättest, was Gold und Silber heute wert wären, den Wertzuwachs in Euro und die Rendite pro Jahr. Dazu siehst du deinen Bestand in Gramm, Kilogramm und Unzen und den Verlauf Jahr für Jahr.</p>
         </details>
         <details>
           <summary>Gold oder Konto: Was hätte sich mehr gelohnt?</summary>
-          <p>Der Rechner legt dasselbe Geld zu denselben Zeitpunkten auch aufs Sparbuch, mit dem tatsächlichen durchschnittlichen Sparzins des jeweiligen Jahres laut Deutscher Bundesbank. Außerdem zeigt er, wie viel Geld Sie heute bräuchten, um dieselbe Kaufkraft zu haben wie damals. Grundlage ist der Verbraucherpreisindex des Statistischen Bundesamts.</p>
+          <p>Der Rechner legt dasselbe Geld zu denselben Zeitpunkten auch aufs Sparbuch, mit dem tatsächlichen durchschnittlichen Sparzins des jeweiligen Jahres laut Deutscher Bundesbank. Außerdem zeigt er, wie viel Geld du heute bräuchtest, um dieselbe Kaufkraft zu haben wie damals. Grundlage ist der Verbraucherpreisindex des Statistischen Bundesamts.</p>
         </details>
         <details>
           <summary>Hatten Gold und Silber auch schlechte Zeiten?</summary>
-          <p>Ja. Wer um 1980 zu Höchstkursen eingestiegen ist, lag auch nach 20 Jahren real deutlich im Minus. Das Diagramm „Was Ihr Geld heute noch kauft“ zeigt solche Phasen offen, wenn Sie ein frühes Startjahr wählen. Ein Sparplan gleicht hohe Einstiegskurse teilweise aus, weil er in schwachen Jahren günstiger nachkauft.</p>
+          <p>Ja. Wer um 1980 zu Höchstkursen eingestiegen ist, lag auch nach 20 Jahren real deutlich im Minus. Das Diagramm „Was dein Geld heute noch kauft“ zeigt solche Phasen offen, wenn du ein frühes Startjahr wählst. Ein Sparplan gleicht hohe Einstiegskurse teilweise aus, weil er in schwachen Jahren günstiger nachkauft.</p>
         </details>
         <details>
           <summary>Woher stammen die Gold- und Silberkurse?</summary>
@@ -714,7 +756,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
         </details>
         <details>
           <summary>Sind Kosten und Steuern berücksichtigt?</summary>
-          <p>Nein. Gerechnet wird zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer, Lagerkosten und Steuern. Die Konditionen bespreche ich mit Ihnen persönlich in der Beratung.</p>
+          <p>Nein. Gerechnet wird zum Börsenkurs, ohne Händlerspanne, Mehrwertsteuer, Lagerkosten und Steuern. Die Konditionen bespreche ich mit dir persönlich in der Beratung.</p>
         </details>
         <details>
           <summary>Ist das eine Prognose?</summary>
@@ -723,11 +765,11 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
       </section>
 
       <section class="block">
-        <p class="eyebrow">Ihr Ansprechpartner</p>
+        <p class="eyebrow" data-sie="Ihr Ansprechpartner">Dein Ansprechpartner</p>
         <h2>Thomas Fiebig <span style="font-weight:400;color:var(--muted)">· Zertifizierter Edelmetallfachberater</span></h2>
         <a class="termin no-print" href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Termin buchen</a>
         <dl class="contact">
-          <dt>Termin</dt><dd><a href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Online buchen</a> · Videocall oder bei Ihnen vor Ort</dd>
+          <dt>Termin</dt><dd><a href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Online buchen</a> · Videocall oder <span data-sie="bei Ihnen vor Ort">bei dir vor Ort</span></dd>
           <dt>Mobil</dt><dd><a href="tel:+4916096432246">0160 / 96 43 22 46</a></dd>
           <dt>WhatsApp</dt><dd><a id="waLink" href="https://wa.me/4916096432246" target="_blank" rel="noopener">Nachricht schreiben</a></dd>
           <dt>E-Mail</dt><dd><a id="mailLink" href="mailto:beratung@fiebig-edelmetallfachberater.com">beratung@fiebig-edelmetallfachberater.com</a></dd>
@@ -748,6 +790,10 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
 <script>
 (function () {
   'use strict';
+
+  // Öffentlich per du. Eingebettet in die Beratungs-App wird gesiezt: Texte stehen dort in data-sie.
+  var SIE = window.parent !== window && /[?&]eingebettet=1/.test(location.search);
+  if (SIE) document.querySelectorAll('[data-sie]').forEach(function (el) { el.textContent = el.getAttribute('data-sie'); });
 
   // Goldpreis in Euro je Feinunze, Schlusskurs zum Jahresende (Quelle: gold.de, vor 1999 aus ECU/DM umgerechnet)
   var GOLD = {
@@ -890,6 +936,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
       (opt.note ? '<small>' + opt.note + '</small>' : '') + '</div><div class="v">' + v + '</div></div>';
   }
 
+  var ergebnis = null;   // letzte Rechnung, für „Ergebnis an Thomas senden“
   var chartPunkte = [], chartGeo = null, chartSpar = true;
   // Kaufkraft im Verhältnis zu den Einzahlungen (1 = gleich viel), logarithmische Skala mit Verdopplungsstufen;
   // für den Tooltip zusätzlich in Euro heutiger Kaufkraft (Betrag × Preisniveau heute / Preisniveau damals)
@@ -1001,7 +1048,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
     ['kpiEinSub', 'kpiWertSub', 'kpiPlusSub', 'dockPlus'].forEach(function (id) { $(id).textContent = ''; });
     $('dockEin').textContent = 'eingezahlt ' + eur0.format(0);
     $('dockPlus').className = '';
-    var nachricht = 'Guten Tag Herr Fiebig,\n\nich habe Ihren Goldrechner ausprobiert und würde gern einen Beratungstermin vereinbaren.\n\nViele Grüße';
+    var nachricht = 'Hallo Thomas,\n\nich habe deinen Goldrechner ausprobiert und würde gern einen Beratungstermin vereinbaren.\n\nViele Grüße';
     $('mailLink').href = 'mailto:beratung@fiebig-edelmetallfachberater.com?subject=' +
       encodeURIComponent('Beratungstermin – Goldrechner') + '&body=' + encodeURIComponent(nachricht);
     $('waLink').href = 'https://wa.me/4916096432246?text=' + encodeURIComponent(nachricht);
@@ -1031,6 +1078,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
 
     var r = berechne(e, e.w);
     var plus = r.wert - r.ein;
+    merkeErgebnis(e, r, wg);
 
     var teile = [];
     if (e.einmal > 0) teile.push(eur0.format(e.einmal) + ' einmalig');
@@ -1040,7 +1088,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
     var gewichtung = wg + ' % Gold / ' + (100 - wg) + ' % Silber';
     $('stand').textContent = HEUTE.toLocaleDateString('de-DE');
     $('kundeZeile').textContent = 'Anfang ' + e.start + ' (vor ' + vor + ' Jahren) · ' + anlage + ' · ' + gewichtung;
-    var nachricht = 'Guten Tag Herr Fiebig,\n\nich habe Ihren Goldrechner ausprobiert und würde gern einen Beratungstermin vereinbaren.\n\n' +
+    var nachricht = 'Hallo Thomas,\n\nich habe deinen Goldrechner ausprobiert und würde gern einen Beratungstermin vereinbaren.\n\n' +
       'Meine Rechnung: ' + 'ab Anfang ' + e.start + ', ' + anlage + ', ' + gewichtung + ', Wert heute ' + eur0.format(r.wert) + '.\n\nViele Grüße';
     $('mailLink').href = 'mailto:beratung@fiebig-edelmetallfachberater.com?subject=' +
       encodeURIComponent('Beratungstermin – Goldrechner') + '&body=' + encodeURIComponent(nachricht);
@@ -1102,9 +1150,9 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
     var em = r.wert, ein = r.ein, kkH = r.kk;
     var anteil = function (v) { var d = (v / kkH - 1) * 100; return (d > 0 ? '+' : '') + pct1(d); };
     $('kaufkraftFazit').textContent = r.ein > 0
-      ? 'Damit Ihre Einzahlungen heute noch genauso viel kaufen können wie damals, bräuchten Sie ' + eur0.format(kkH) + '. ' +
-        (spar ? 'Als Bargeld hätten Sie ' + eur0.format(ein) + ' (' + anteil(ein) + ' Kaufkraft), auf dem Sparbuch ' + eur0.format(r.konto) + ' (' + anteil(r.konto) + '). '
-              : 'Auf dem Girokonto hätten Sie ' + eur0.format(r.konto) + ' (' + anteil(r.konto) + ' Kaufkraft). ') +
+      ? (SIE ? 'Damit Ihre Einzahlungen heute noch genauso viel kaufen können wie damals, bräuchten Sie ' : 'Damit deine Einzahlungen heute noch genauso viel kaufen können wie damals, bräuchtest du ') + eur0.format(kkH) + '. ' +
+        (spar ? 'Als Bargeld ' + (SIE ? 'hätten Sie ' : 'hättest du ') + eur0.format(ein) + ' (' + anteil(ein) + ' Kaufkraft), auf dem Sparbuch ' + eur0.format(r.konto) + ' (' + anteil(r.konto) + '). '
+              : 'Auf dem Girokonto ' + (SIE ? 'hätten Sie ' : 'hättest du ') + eur0.format(r.konto) + ' (' + anteil(r.konto) + ' Kaufkraft). ') +
         'Gold und Silber: ' + eur0.format(em) + ' (' + anteil(em) + ').'
       : '';
 
@@ -1219,7 +1267,7 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
 
 
   // ---- Eingebettet in die Beratungs-App: Thomas trägt ein, der Kunde sieht live mit ----
-  var EINGEBETTET = window.parent !== window && /[?&]eingebettet=1/.test(location.search);
+  var EINGEBETTET = SIE;
   var ELTERN = ['https://beratung.fiebig-edelmetallfachberater.com', 'https://fiebig-praesentation.vercel.app',
     'http://127.0.0.1:8771', 'http://localhost:8771'];
   var nurLesen = false, meldeT = null, scrollT = null;
@@ -1275,6 +1323,53 @@ html.nur-lesen #form::after { content: "Thomas Fiebig trägt die Werte ein"; pos
     });
     window.parent.postMessage({ quelle: 'goldrechner', typ: 'bereit' }, '*');
   }
+
+  // ---- Ergebnis an Thomas senden (Kontaktliste der Beratung, gleiche Funktion wie beim Gold-Quiz) ----
+  var VERA = 'https://zxeywxprpjlsfthdkcso.supabase.co/rest/v1/rpc/', VERA_KEY = 'sb_publishable_P_XU-N8fmZK4AXYxqOYUvw_6zn-NMQI';
+  function merkeErgebnis(e, r, wg) {
+    var zk = e.zukaeufe.map(function (z) { return eur0.format(z.betrag) + ' (' + z.jahr + ')'; }).join(', ');
+    ergebnis = {
+      quelle: 'rechner', r_start: String(e.start),
+      r_art: { einmal: 'Einmalkauf', spar: 'Sparplan', beides: 'Einmalkauf + Sparplan' }[e.modus],
+      r_einmal: e.einmal > 0 ? eur0.format(e.einmal) : '', r_monat: e.rate > 0 ? eur0.format(e.rate) + ' / Monat' : '',
+      r_zukauf: zk.length > 80 ? e.zukaeufe.length + ' Zukäufe, zusammen ' + eur0.format(e.zukaeufe.reduce(function (s, z) { return s + z.betrag; }, 0)) : zk,
+      r_metall: wg + ' % Gold / ' + (100 - wg) + ' % Silber', r_ein: eur0.format(r.ein), r_wert: eur0.format(r.wert)
+    };
+    Object.keys(ergebnis).forEach(function (k) { if (!ergebnis[k]) delete ergebnis[k]; });
+    $('sendenWerte').textContent = 'Ab ' + e.start + ': ' + eur0.format(r.ein) + ' eingezahlt, heute ' + eur0.format(r.wert) + ' wert.';
+  }
+  $('zumSendenBtn').addEventListener('click', function () {
+    $('senden').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var f = $('sendenForm'); if (f.vorname) f.vorname.focus({ preventScroll: true });
+  });
+  $('sendenForm').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var f = ev.target, info = $('sendenInfo'), v = f.vorname.value.trim(), tel = f.telefon.value.trim(), mail = f.email.value.trim();
+    if (!v) { info.textContent = 'Bitte deinen Vornamen eintragen.'; return; }
+    if (!tel && !mail) { info.textContent = 'Bitte eine Handynummer oder E-Mail eintragen, damit Thomas dich erreicht.'; return; }
+    if (tel && !/^[0-9 +()\/.-]{6,30}$/.test(tel)) { info.textContent = 'Die Handynummer sieht nicht richtig aus.'; return; }
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) { info.textContent = 'Die E-Mail-Adresse sieht nicht richtig aus.'; return; }
+    if (!f.ok.checked) { info.textContent = 'Bitte das Häkchen setzen, damit Thomas sich melden darf.'; return; }
+    var knopf = f.querySelector('button'); knopf.disabled = true; info.textContent = 'Wird gesendet …';
+    fetch(VERA + 'quiz_anfrage', { method: 'POST', headers: { apikey: VERA_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_vorname: v, p_telefon: tel, p_email: mail, p_einwilligung: true, p_antworten: ergebnis, p_feld: f.website.value }) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j && j.message || 'Fehler'); }); })
+      .then(function () {
+        f.innerHTML = '<p class="senden-danke"><b>Danke, ' + esc(v) + '!</b> Thomas hat dein Ergebnis und meldet sich persönlich bei dir, meist am nächsten Werktag.</p>';
+        $('zumSenden').hidden = true;
+      })
+      .catch(function (err) { knopf.disabled = false; info.textContent = 'Das hat nicht geklappt (' + err.message + '). Bitte nochmal versuchen oder per WhatsApp schreiben.'; });
+  });
+
+  // ---- Übergabe aus dem Gold-Quiz: #ab=2006&einmal=…&monat=… (hinter dem #, geht an keinen Server) ----
+  function ausQuiz() {
+    var q = new URLSearchParams(location.hash.slice(1)), jahr = parseInt(q.get('ab'), 10);
+    var ein = Math.round(+q.get('einmal')) || 0, mon = Math.round(+q.get('monat')) || 0;
+    if (!(jahr >= MIN_JAHR && jahr <= HEUTE_JAHR) || !(ein > 0 || mon > 0)) return;
+    setzeStand({ startJahr: String(jahr), modus: ein > 0 && mon > 0 ? 'beides' : mon > 0 ? 'spar' : 'einmal',
+      einmal: ein > 0 ? String(ein) : '', rate: mon > 0 ? String(mon) : '', wGold: 100, zk: [] });
+  }
+  if (!EINGEBETTET) { ausQuiz(); window.addEventListener('hashchange', ausQuiz); }
 
   function zeigeKurse(stand) {
     $('goldTxt').textContent = eur2.format(val('goldHeute'));

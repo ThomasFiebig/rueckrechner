@@ -95,6 +95,7 @@ h2{font-size:clamp(26px,7.2vw,32px)}
 .cta:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 @keyframes schimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
 .leise{display:block;text-align:center;color:var(--fg);text-decoration:none;border:1px solid var(--rand);border-radius:999px;padding:15px;font-weight:500;background:var(--glas)}
+.leise.gold{border-color:rgba(217,184,106,.6);color:var(--gold2)}
 .fakten{display:flex;gap:18px;justify-content:center;color:var(--fg3);font-size:12px;letter-spacing:.04em;margin:0}
 
 /* Ergebnis */
@@ -335,6 +336,8 @@ function kaufkraftKarte(r){
     zeile('Bargeld zu Hause',k.bar,'k')+zeile('Sparbuch mit Zinsen',k.spar,'s')+zeile('Gold',k.gold,'g')+
     '<p class="klein">Kaufkraft: was du dir heute davon kaufen kannst. Grundlage: Verbraucherpreise Deutschland.</p></div>';
 }
+// Quiz-Ergebnis an den großen Rechner übergeben (hinter dem #, geht an keinen Server)
+function rechnerLink(r){return '../#ab='+r.start+(r.gold.e?'&einmal='+rund(r.gold.e,'einmal'):'')+(r.gold.m?'&monat='+rund(r.gold.m,'monat'):'');}
 function ergebnis(){
   var r=stand.r,a=r.art,n=r.monate,mal=(einsatz(r.spar,n)/einsatz(r.gold,n)).toLocaleString('de-DE',{maximumFractionDigits:1});
   var hauptwert=a==='monat'?rund(r.gold.m,'monat'):rund(r.gold.e,'einmal');
@@ -371,6 +374,10 @@ function ergebnis(){
     '<p class="ratgeber" id="waZeile">Lieber selbst schreiben? <a id="waLink" href="https://wa.me/4916096432246?text='+encodeURIComponent(text)+'" target="_blank" rel="noopener">Per WhatsApp</a></p>'+
     '<a class="leise" href="https://fiebig-edelmetallfachberater.com/#termin" target="_blank" rel="noopener">Direkt Termin buchen</a>'+
     '<p class="ratgeber">Erst in Ruhe lesen? <a href="https://broschuere.fiebig-edelmetallfachberater.com" target="_blank" rel="noopener">Gratis-Ratgeber</a></p>'+
+    '</div>'+
+    '<div class="glaskarte" style="animation-delay:.6s"><p class="eyebrow">Goldrechner</p><h2>Willst du es <em>genauer</em> wissen?</h2>'+
+    '<p class="text">Rechne mit deinen eigenen Zahlen weiter: jedes Startjahr seit 1979, eigene Beträge, auch mit Silber. Dein Quiz-Ergebnis ist schon eingetragen.</p>'+
+    '<a class="leise gold" id="rechnerLink" href="'+rechnerLink(r)+'" target="_blank" rel="noopener">Im Goldrechner weiterrechnen</a>'+
     '<hr class="trenn"><button class="nochmal" type="button" id="nochmal">Mit anderem Jahr nochmal spielen</button>'+
     '<p class="recht">Rückblick mit echten Daten, keine Prognose. Vergangene Wertentwicklung ist kein verlässlicher Hinweis auf künftige Ergebnisse, Edelmetallpreise schwanken auch nach unten. Gold: Jahresschlusskurse in Euro je Feinunze (gold.de), heute '+eur.format(GOLD_HEUTE)+' am '+STAND.toLocaleDateString('de-DE')+'. Sparbuch: Durchschnittszinsen Deutsche Bundesbank. Inflation: Statistisches Bundesamt, für Jahre ab 2026 Eurostat (HVPI). Ohne Kosten und Steuern.</p></div>');
   zaehlen(el.querySelector('#zahl'),hauptwert);
