@@ -1,14 +1,14 @@
 {
  "hinweis": "Automatisch von ratgeber_zahlen.py. Nicht von Hand ändern.",
- "stand": "2026-12-24T12:29:00.673435+00:00",
+ "stand": "2026-12-24T21:49:00.869789+00:00",
  "stand_text": "24. Dezember 2026",
  "start_jahr": 2006,
  "heute_jahr": 2026,
  "kurs": {
   "gold_anfang": 433.53,
-  "gold_heute": 3402.78,
+  "gold_heute": 3398.0,
   "silber_anfang": 7.46,
-  "silber_heute": 39.66
+  "silber_heute": 39.68
  },
  "einmal": {
   "gold": 78000,
@@ -78,7 +78,7 @@
    43108.897,
    57764.169,
    85197.103,
-   78490.07
+   78379.812
   ],
   "silber": [
    10000.0,
@@ -102,7 +102,7 @@
    28889.838,
    37223.996,
    86985.668,
-   53148.403
+   53175.205
   ]
  }
 }
