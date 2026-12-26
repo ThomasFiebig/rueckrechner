@@ -1,14 +1,14 @@
 {
  "hinweis": "Automatisch von ratgeber_zahlen.py. Nicht von Hand ändern.",
- "stand": "2026-12-25T21:45:00.633049+00:00",
+ "stand": "2026-12-25T22:08:00.779874+00:00",
  "stand_text": "25. Dezember 2026",
  "start_jahr": 2006,
  "heute_jahr": 2026,
  "kurs": {
   "gold_anfang": 433.53,
-  "gold_heute": 3397.89,
+  "gold_heute": 3394.43,
   "silber_anfang": 7.46,
-  "silber_heute": 39.64
+  "silber_heute": 39.6
  },
  "einmal": {
   "gold": 78000,
@@ -21,12 +21,12 @@
  "sparplan": {
   "eingezahlt": 12000,
   "eingezahlt_text": "12.000 €",
-  "gold": 43100,
-  "silber": 33400,
+  "gold": 43000,
+  "silber": 33300,
   "sparbuch": 12820,
   "sparbuch_real": 8573,
-  "gold_text": "43.100 €",
-  "silber_text": "33.400 €",
+  "gold_text": "43.000 €",
+  "silber_text": "33.300 €",
   "sparbuch_text": "12.820 €",
   "sparbuch_real_text": "8.573 €",
   "teuerung_prozent": 49.5
@@ -78,7 +78,7 @@
    43108.897,
    57764.169,
    85197.103,
-   78377.275
+   78297.465
   ],
   "silber": [
    10000.0,
@@ -102,7 +102,7 @@
    28889.838,
    37223.996,
    86985.668,
-   53121.601
+   53067.996
   ]
  }
 }
