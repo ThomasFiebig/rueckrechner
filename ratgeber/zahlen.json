@@ -1,21 +1,21 @@
 {
  "hinweis": "Automatisch von ratgeber_zahlen.py. Nicht von Hand ändern.",
- "stand": "2027-01-01T13:38:00.576634+00:00",
+ "stand": "2027-01-01T22:08:00.720902+00:00",
  "stand_text": "1. Januar 2027",
  "start_jahr": 2007,
  "heute_jahr": 2027,
  "kurs": {
   "gold_anfang": 480.79,
-  "gold_heute": 3392.13,
+  "gold_heute": 3386.05,
   "silber_anfang": 9.81,
-  "silber_heute": 40.1
+  "silber_heute": 40.03
  },
  "einmal": {
-  "gold": 71000,
+  "gold": 70000,
   "silber": 41000,
-  "gold_prozent": 610,
+  "gold_prozent": 600,
   "silber_prozent": 310,
-  "gold_text": "71.000 €",
+  "gold_text": "70.000 €",
   "silber_text": "41.000 €"
  },
  "sparplan": {
@@ -78,7 +78,7 @@
    52086.15,
    76822.521,
    70639.988,
-   70553.256
+   70426.798
   ],
   "silber": [
    10000.0,
@@ -102,7 +102,7 @@
    28304.626,
    66142.733,
    40963.589,
-   40861.689
+   40790.359
   ]
  }
 }
